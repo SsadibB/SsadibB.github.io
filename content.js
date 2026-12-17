@@ -6,9 +6,9 @@ window.PORTFOLIO = {
     "bio": "I create 2D and 3D games, multiplayer systems, Roblox experiences and augmented reality projects.",
     "email": "sadibia2015@gmail.com",
     "phone": "01850666676",
-    "showPhone":true,
-"bands":"Linkin Park, Warfaze, Artcell, Shironamhin, Popeye Bangladesh",
-"news":"",
+    "showPhone": true,
+    "bands": "Linkin Park, Warfaze, Artcell, Shironamhin, Popeye Bangladesh",
+    "news": "",
     "location": "Matual, Jatrabari, Dhaka",
     "linkedin": "https://www.linkedin.com/in/md-samirul-islam-045a6257",
     "github": "https://github.com/SsadibB",
@@ -147,7 +147,7 @@ window.PORTFOLIO = {
     {
       "title": "Game Developer",
       "place": "Sparktech Agency",
-      "dates": "Feb 2026 – Present"
+      "dates": "Feb 2026 – Oct 2026"
     },
     {
       "title": "Game Developer",
