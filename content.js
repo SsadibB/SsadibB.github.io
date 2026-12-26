@@ -18,6 +18,13 @@ window.PORTFOLIO = {
   },
   "projects": [
     {
+      "title": "Coin Collector",
+      "engine": "roblox",
+      "tag": "Players need to collect 10 coins.",
+      "description": "It is a simmple coin collection game",
+      "video": "https://www.roblox.com/games/132398350842995/CoinCollector"
+    },
+    {
       "title": "Sudoverse",
       "engine": "unity",
       "tag": "Puzzle, multiplayer",
@@ -257,7 +264,8 @@ window.PORTFOLIO = {
       "engine": "roblox",
       "tag": "Multiplayer racing",
       "description": "Multiplayer racing project.",
-      "art": "race"
+      "art": "race",
+      "video": "https://www.roblox.com/games/109334547825831/Buggy-Racing-game"
     }
   ],
   "experience": [
