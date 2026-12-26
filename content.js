@@ -18,11 +18,40 @@ window.PORTFOLIO = {
   },
   "projects": [
     {
-      "title": "Coin Collector",
-      "engine": "roblox",
-      "tag": "Players need to collect 10 coins.",
-      "description": "It is a simmple coin collection game",
-      "video": "https://www.roblox.com/games/132398350842995/CoinCollector"
+      "title": "Poker",
+      "engine": "unity"
+    },
+    {
+      "title": "Solitaire",
+      "engine": "unity"
+    },
+    {
+      "title": "No Way",
+      "engine": "unity"
+    },
+    {
+      "title": "Ludo",
+      "engine": "unity"
+    },
+    {
+      "title": "Imposter",
+      "engine": "unity"
+    },
+    {
+      "title": "Hill Climbing Racing",
+      "engine": "unity"
+    },
+    {
+      "title": "Hearts",
+      "engine": "unity"
+    },
+    {
+      "title": "Hazari",
+      "engine": "unity"
+    },
+    {
+      "title": "AR-Strike",
+      "engine": "unity"
     },
     {
       "title": "Sudoverse",
@@ -293,6 +322,13 @@ window.PORTFOLIO = {
       "description": "Multiplayer racing project.",
       "art": "race",
       "video": "https://www.roblox.com/games/109334547825831/Buggy-Racing-game"
+    },
+    {
+      "title": "Coin Collector",
+      "engine": "roblox",
+      "tag": "Players need to collect 10 coins.",
+      "description": "It is a simmple coin collection game",
+      "video": "https://www.roblox.com/games/132398350842995/CoinCollector"
     }
   ],
   "experience": [
