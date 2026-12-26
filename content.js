@@ -61,7 +61,9 @@ window.PORTFOLIO = {
           "type": "image",
           "src": "media/sudoku-4.jpg"
         }
-      ]
+      ],
+      "github": "https://github.com/SsadibB/Sudoku.git",
+      "video": "https://drive.google.com/drive/folders/1mBHbOiJ8w_hklrIIjEa0wC27POoO6ljC?usp=sharing"
     },
     {
       "title": "Circulet",
