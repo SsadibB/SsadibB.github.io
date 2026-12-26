@@ -176,7 +176,7 @@ window.PORTFOLIO = {
       "github": "https://github.com/SsadibB/FPS_Game.git",
       "links": [
         {
-          "label": "Video Link:",
+          "label": "Video Link",
           "url": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
         }
       ],
