@@ -132,3 +132,9 @@ dialog{border:5px solid var(--ink);padding:0;width:min(1060px,100vw - 28px);max-
 .say .ch{display:flex;align-items:center;gap:8px;margin:0 22px 4px 0;font-size:.82em;line-height:1.1}
 .say .ch svg{width:34px;height:34px;flex:none;border-radius:50%;background:#bfe6ff;border:2.5px solid #1a1626}
 .say .opts{max-height:min(44vh,400px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+
+/* reactions, WhatsApp and APK download */
+.btn.green,.btn.wa{background:#57e06c}.btn.wa{gap:10px}.btn.wa svg{flex:none}
+.reacts{margin-top:18px}.react button{display:inline-flex;align-items:center;gap:8px}.react button b{font:400 20px/1 var(--d)}.react button[aria-pressed=true]{background:var(--sun)}.ri{display:inline-flex}
+.qhead .rmsg{margin:10px 0 0;font-weight:800}.rmsg:empty{display:none}
+#ask{width:min(480px,100vw - 28px);padding:28px}#ask h2{font-size:34px;overflow-wrap:break-word}#ask p{margin:12px 0;font-size:18px}#ask .row{margin-top:20px}

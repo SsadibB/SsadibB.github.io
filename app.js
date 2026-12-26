@@ -2,6 +2,11 @@
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const link=u=>/^https?:\/\//i.test(u||"")?u:"";
 const calm=window.CALM;
+const HANDY=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+/* 01850… becomes 8801850…, the form WhatsApp needs */
+const waNum=p=>{let n=String(p||"").replace(/[^\d+]/g,"");if(n[0]==="+")n=n.slice(1);else if(n.startsWith("00"))n=n.slice(2);else if(n[0]==="0")n="880"+n.slice(1);return n.replace(/\D/g,"")};
+/* a Google Drive file link becomes its download link */
+const dl=u=>{const m=/^https:\/\/drive\.google\.com\/(?:file\/d\/([\w-]+)|(?:open|uc)\?(?:.*&)?id=([\w-]+))/.exec(u||"");return m?"https://drive.google.com/uc?export=download&id="+(m[1]||m[2]):link(u)};
 const ENGINES=window.ENGINES=[
  {id:"unity",name:"Unity",color:"#26345c",line:"Mobile, AR and 3D games."},
  {id:"roblox",name:"Roblox",color:"#b81d1b",line:"Experiences for players to jump into together."},
@@ -20,8 +25,10 @@ $("#lead").textContent=`${P.role}. Four engines, ${games.length} games. Pick a w
 $("#bio").textContent=P.bio;$("#photo").src=P.photo;$("#photo").alt="Portrait of "+P.name;
 const now=vis(D.experience).find(x=>/present/i.test(x.dates||""));
 $("#facts").innerHTML=[["Now",now&&`${now.title} at ${now.place}`],["Based in",P.location],["Works in",ENGINES.map(e=>e.name).join(", ")]].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("");
-$("#avail").textContent=P.status+".";$("#mail").textContent=P.email;$("#mail").href="mailto:"+P.email;
-$("#social").innerHTML=[["LinkedIn",P.linkedin],["GitHub",P.github],["Instagram",P.instagram],["Facebook",P.facebook]].filter(x=>link(x[1])).map(([n,u])=>`<a class="btn blue" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")+(P.phone&&P.showPhone?`<a class="btn ghost" href="tel:${esc(P.phone)}">${esc(P.phone)}</a>`:"");
+$("#avail").textContent=P.status+".";$("#mail").textContent=P.email;{const m=$("#mail"),gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(P.email)+"&su="+encodeURIComponent("Hello from your portfolio");
+/* phones open their mail app (Gmail when it is the mail app), computers open Gmail in a new tab */
+if(HANDY)m.href="mailto:"+P.email;else{m.href=gm;m.target="_blank";m.rel="noopener"}m.title="Write me an email"}
+$("#social").innerHTML=[["LinkedIn",P.linkedin],["GitHub",P.github],["Instagram",P.instagram],["Facebook",P.facebook]].filter(x=>link(x[1])).map(([n,u])=>`<a class="btn blue" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")+(P.phone&&P.showPhone?`<a class="btn wa" href="https://wa.me/${waNum(P.phone)}?text=${encodeURIComponent("Hi "+P.name+", I saw your portfolio.")}" target="_blank" rel="noopener" title="Chat with me on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.7 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.500z" fill="#fff" stroke="#1a1626" stroke-width="1.800" stroke-linejoin="round"/><path d="M8.300 7.200c-1.600 1.700.2 4.900 2.500 6.700 2.200 1.700 4.600 2.500 5.700.9.500-.8.300-1.300-.3-1.600l-1.500-.8c-.5-.2-.8 0-1.200.6-.3.400-.6.300-1.100 0-1-.6-1.700-1.300-2.200-2.200-.2-.4 0-.6.200-.9.400-.4.400-.7.200-1.100l-.7-1.500c-.3-.6-.9-.7-1.600-.1z" fill="#1a1626"/></svg><span>WhatsApp ${esc(P.phone)}</span></a>`:"");
 $("#foot").textContent=`© ${new Date().getFullYear()} ${P.name}`;
 
 /* worlds */
@@ -59,16 +66,21 @@ for(const k of["languages","interests"])$("#"+k).textContent=vis(D[k]).map(x=>x.
 
 /* project window */
 const q=$("#quest");let cur=0;
+const apk=g=>g.apk?{url:g.apk,file:g.title.replace(/[^\w-]+/g,"-").replace(/^-+|-+$/g,"")||"game",size:g.apkSize}:dl(g.apkUrl)?{url:dl(g.apkUrl)}:null;
+/* nothing downloads until the visitor says yes */
+const askApk=g=>{const a=apk(g),d=$("#ask"),mb=a.size?(a.size/1048576).toFixed(a.size<10485760?1:0)+" MB":"";let from="";if(!a.file)from=new URL(a.url).hostname.replace(/^www\./,"");
+ d.innerHTML=`<h2 id="askt">Download ${esc(g.title)}?</h2><p>This is the game's APK file${mb?`, ${mb}`:""}${from?`. It opens from ${esc(from)}`:""}.</p><p>${/Android/i.test(navigator.userAgent)?"After the download, your phone may ask you to allow the install.":"APK games run on Android phones and tablets only."}</p><div class="row"><a class="btn green" data-yes href="${esc(a.url)}" ${a.file?`download="${esc(a.file)}.apk"`:'target="_blank" rel="noopener"'}>Yes, download</a><button class="btn plain" data-no>Not now</button></div>`;d.showModal();FX.sfx("pop")};
+$("#ask").addEventListener("click",ev=>{const d=$("#ask");if(ev.target===d||ev.target.closest("[data-no]"))d.close();else if(ev.target.closest("[data-yes]"))setTimeout(()=>d.close(),50)});
 function show(i){cur=(i+games.length)%games.length;const g=games[cur],e=ENGINES.find(x=>x.id===g.engine)||ENGINES[0],m=g.media||[];
  const ls=[["Source code",g.github],["Watch demo",g.video],...(g.links||[]).map(l=>[l.label,l.url])].filter(l=>link(l[1]));
- if(q.open)guideOut();q.innerHTML=`<div class="qbar"><span>${e.name}</span><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-close>Close</button></div><div class="qhead"><div class="qpic">${pic(g)}</div><div><h2 id="qt">${esc(g.title)}</h2>${g.tag?`<b>${esc(g.tag)}</b>`:""}<p>${esc(g.description||"More about this project is on its way.")}</p>${ls.length?`<div class="row">${ls.map(l=>`<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0]||"Open link")}</a>`).join("")}</div>`:""}${g.cover||m.length?"":`<p class="fine">Illustrated cover. Screenshots will follow.</p>`}<div class="react" role="group" aria-label="React">${["heart","fire","star","wow"].map(k=>`<button data-react="${k}" aria-label="React with ${k}">${ICON[k]}</button>`).join("")}</div></div></div>${m.length?`<div class="shots">${m.map(x=>x.type==="video"?`<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(x.src)}" alt="${esc(g.title)} screenshot" loading="lazy">`).join("")}</div>`:""}`;
- if(!q.open)q.showModal();guideIn(q);q.scrollTop=0;FX.sfx("pop");opened(g.title)}
+ if(q.open)guideOut();q.innerHTML=`<div class="qbar"><span>${e.name}</span><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-close>Close</button></div><div class="qhead"><div class="qpic">${pic(g)}</div><div><h2 id="qt">${esc(g.title)}</h2>${g.tag?`<b>${esc(g.tag)}</b>`:""}<p>${esc(g.description||"More about this project is on its way.")}</p>${ls.length||apk(g)?`<div class="row">${apk(g)?`<button class="btn green" data-apk>Download APK</button>`:""}${ls.map(l=>`<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0]||"Open link")}</a>`).join("")}</div>`:""}${g.cover||m.length?"":`<p class="fine">Illustrated cover. Screenshots will follow.</p>`}${Reacts.html()}</div></div>${m.length?`<div class="shots">${m.map(x=>x.type==="video"?`<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(x.src)}" alt="${esc(g.title)} screenshot" loading="lazy">`).join("")}</div>`:""}`;
+ if(!q.open)q.showModal();Reacts.mount(q.querySelector(".reacts"),g);guideIn(q);q.scrollTop=0;FX.sfx("pop");opened(g.title)}
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-quest]");if(b)show(+b.dataset.quest);if(ev.target.closest("[data-print]"))print()});
-q.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]");if(g)show(cur+ +g.dataset.go);if(ev.target===q||ev.target.closest("[data-close]"))q.close()});
-q.addEventListener("keydown",ev=>{if(ev.target.tagName==="VIDEO")return;if(ev.key==="ArrowRight")show(cur+1);if(ev.key==="ArrowLeft")show(cur-1)});
+q.addEventListener("click",ev=>{const g=ev.target.closest("[data-go]");if(g)show(cur+ +g.dataset.go);if(ev.target.closest("[data-apk]"))askApk(games[cur]);if(ev.target===q||ev.target.closest("[data-close]"))q.close()});
+q.addEventListener("keydown",ev=>{if(/VIDEO|INPUT/.test(ev.target.tagName))return;if(ev.key==="ArrowRight")show(cur+1);if(ev.key==="ArrowLeft")show(cur-1)});
 q.addEventListener("close",()=>{guideOut();q.innerHTML=""});
 const RE={heart:["bow","happy","heart"],fire:["dance","star","star"],star:["jump","star","star"],wow:["flip","wow","bit"]};
-q.addEventListener("click",ev=>{const b=ev.target.closest("[data-react]");if(!b)return;const[m,x,k]=RE[b.dataset.react],r=b.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top,{k,n:22,v:11,up:6,r:10});FX.sfx("coin");guideAct(m,x,1800)});
+q.addEventListener("click",ev=>{const b=ev.target.closest("[data-react]");if(!b)return;const[m,x,k]=RE[b.dataset.react],r=b.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top,{k,n:22,v:11,up:6,r:10});FX.sfx("coin");guideAct(m,x,1800);Reacts.click(b.dataset.react)});
 /* cards lean towards the pointer */
 if(!calm)document.querySelectorAll(".tile").forEach(t=>{t.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=t.getBoundingClientRect();t.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*16+"deg");t.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*12+"deg")});t.addEventListener("pointerleave",()=>{t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")})});
 /* blocky ground line where one section meets the next */
