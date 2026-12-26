@@ -93,21 +93,85 @@ window.PORTFOLIO = {
           "type": "image",
           "src": "media/circlet-4.jpg"
         }
-      ]
+      ],
+      "video": "https://drive.google.com/file/d/17yNKHg3t-UCt7nizLcJEuXshv-9849gE/view?usp=sharing"
     },
     {
       "title": "AR-Dragon",
       "engine": "unity",
       "tag": "Augmented reality",
       "description": "Interactive AR project.",
-      "art": "dragon"
+      "art": "dragon",
+      "video": "https://drive.google.com/file/d/18yzERriz-IxjbbRh56bUV0Eyms-b5aur/view?usp=sharing",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my4runthog95.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4runuv44rl.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4ruobyddti.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4ruocpa1e6.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4ruodn4u4m.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4ruoel3zpj.jpg"
+        }
+      ],
+      "cover": "media/my4ruxm6za2t.jpg"
     },
     {
       "title": "FPS Game",
       "engine": "unity",
       "tag": "Shooter",
       "description": "First-person shooter project.",
-      "art": "fps"
+      "art": "fps",
+      "github": "https://github.com/SsadibB/FPS_Game.git",
+      "links": [
+        {
+          "label": "Video Link:",
+          "url": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my4rhuaecpv4.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4rhv4vd9s6.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4rhvbhz4fc.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4rhw43fr7k.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4rhwq6azgr.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4rhwrblkcz.jpg"
+        }
+      ],
+      "cover": "media/my4riaf0bzw5.jpg",
+      "featured": true
     },
     {
       "title": "ToriFarm",
