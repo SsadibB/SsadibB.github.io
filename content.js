@@ -151,8 +151,35 @@ window.PORTFOLIO = {
           "url": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
         }
       ],
-      "media": [],
-      "featured": true
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my4sppje8ac6.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppszvs0j.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppt7xukr.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4spptkp13u.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppu0b3ey.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppuipzsq.jpg"
+        }
+      ],
+      "featured": true,
+      "cover": "media/my4spkikdok9.jpg",
+      "video": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
     },
     {
       "title": "ToriFarm",
