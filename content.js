@@ -18,6 +18,71 @@ window.PORTFOLIO = {
   },
   "projects": [
     {
+      "title": "Downbrand",
+      "engine": "godot",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my64o7809orb.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o79avidu.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7a7q64x.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7b3dt5b.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7c1i5wj.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7cx2gro.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7dvsmql.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7etw7n1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7fq4cwt.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7gncdxa.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7hmxzuk.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7iialxf.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7jnccmb.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my64o7kex90q.jpg"
+        }
+      ],
+      "cover": "media/my64o9rrbnl3.jpg",
+      "github": "https://github.com/SsadibB/2D_Tile_Game.git",
+      "apkUrl": "https://drive.google.com/file/d/1DWqk_fX4rOj-OaSSrVjy_ek43QoKsKsk/view?usp=sharing"
+    },
+    {
       "title": "Poker",
       "engine": "unity"
     },
@@ -51,7 +116,45 @@ window.PORTFOLIO = {
     },
     {
       "title": "AR-Strike",
-      "engine": "unity"
+      "engine": "unity",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my6xk4gd3b6h.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xk4hjeaqu.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xk4i5wqig.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xk4j5u5fz.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xk4jq8k4d.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xk4kddzyj.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xk4kz95rr.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my6xkcpebhs2.jpg"
+        }
+      ],
+      "cover": "media/my6xk8gnq2cl.jpg",
+      "video": "",
+      "apkUrl": "https://drive.google.com/file/d/1FutffJBr4VXWcegv84rmQvoL2O1_RtEX/view?usp=sharing",
+      "github": "https://github.com/SsadibB/AR_Shooting_Game.git"
     },
     {
       "title": "Sudoverse",
@@ -293,13 +396,6 @@ window.PORTFOLIO = {
       ],
       "github": "https://github.com/SsadibB/MiniGames.git",
       "video": "https://drive.google.com/file/d/1XTh87Bw5xvPDSQMEu9BCYHDgc1y-tdA3/view?usp=sharing"
-    },
-    {
-      "title": "GalaxyWord",
-      "engine": "unity",
-      "tag": "",
-      "description": "",
-      "art": "galaxy"
     },
     {
       "title": "29 Card Game",
