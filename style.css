@@ -149,3 +149,5 @@ dialog{border:5px solid var(--ink);padding:0;width:min(1060px,100vw - 28px);max-
 /* a wide glow may pass the screen edge without making the page wider */
 .world{overflow-x:clip}
 .tiles:not(:last-child){margin-bottom:34px}
+/* Chrome can show these canvases as separate screen layers and keep an old crop after scrolling; a filter that changes nothing makes it draw them with the page */
+#sky,#wx{filter:brightness(1)}
