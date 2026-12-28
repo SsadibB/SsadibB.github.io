@@ -21,7 +21,7 @@ window.PORTFOLIO = {
       "title": "Sudoverse",
       "engine": "unity",
       "tag": "Puzzle, multiplayer",
-      "featured": true,
+      "featured": false,
       "description": "A sudoku game with an animated themed interface. Play alone or against someone else: create a private room, join one with a code, or search for an opponent. Three difficulty levels.",
       "cover": "media/sudoku-7.jpg",
       "media": [
@@ -69,7 +69,7 @@ window.PORTFOLIO = {
       "title": "Circulet",
       "engine": "unity",
       "tag": "Arcade, on Google Play",
-      "featured": true,
+      "featured": false,
       "description": "A one-tap arcade game. Two ghosts run around a ring. Tap to change their direction, collect the hearts, dodge the bombs and chase your high score. Published on Google Play.",
       "cover": "media/circlet-5.jpg",
       "media": [
@@ -135,7 +135,7 @@ window.PORTFOLIO = {
           "src": "media/my4sppuipzsq.jpg"
         }
       ],
-      "featured": true,
+      "featured": false,
       "cover": "media/my4spkikdok9.jpg",
       "video": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
     },
