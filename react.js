@@ -39,17 +39,16 @@ const html=()=>`<div class="reacts"><div class="react" role="group" aria-label="
 
 /* ---------- on the project cards ---------- */
 let list=[];
-/* the more reactions, the stronger the aura: 1st Conqueror's Haki, 2nd diamond, 3rd golden, 4th to 6th silver */
-const TIERS=["haki","diamond","golden","silver","silver","silver"],TAG={haki:"Conqueror",diamond:"Diamond",golden:"Golden",silver:"Silver"};
-const cards=()=>{const tot=c=>num[c.s+".all"]||0,known=list.length&&list.every(c=>num[c.s+".all"]!==undefined);
- if(known)[...list].sort((a,b)=>tot(b)-tot(a)).forEach((c,i)=>c.tier=tot(c)?TIERS[i]:undefined);
- for(const c of list){const n=num[c.s+".all"],f=c.e.querySelector(".ftext"),p=c.e.querySelector(".pic");let b=c.e.querySelector(".rtotal"),w=c.e.querySelector(".rbest");
+/* an aura is unlocked by a project's total reactions (all four kinds together); strongest first */
+const UNLOCK=[["haki",100],["diamond",50],["golden",25],["silver",10]],TAG={haki:"Conqueror",diamond:"Diamond",golden:"Golden",silver:"Silver"};
+const cards=()=>{const tot=c=>num[c.s+".all"]||0,tier=n=>(UNLOCK.find(u=>n>=u[1])||[])[0];
+ for(const c of list){c.tier=tier(tot(c));const n=num[c.s+".all"],f=c.e.querySelector(".ftext"),p=c.e.querySelector(".pic");let b=c.e.querySelector(".rtotal"),w=c.e.querySelector(".rbest");
   /* always all four, a 0 too; the number waits until it is known */
   if(!b){b=el("span","rtotal");(p||f).append(b)}
   b.replaceChildren(...KINDS.map(k=>{const v=n===0?0:num[c.s+"."+k],x=el("span","rk"+(v?"":" none"));x.append(icon(k));if(v!==undefined)x.append(el("b","",v.toLocaleString("en")));return x}));
   if(!c.tier){w&&w.remove();continue}
   if(!w){w=el("span","rbest");f?f.prepend(w):p.append(w)}if(w.dataset.t!==c.tier){w.dataset.t=c.tier;w.className="rbest t-"+c.tier;w.replaceChildren(el("b","",TAG[c.tier]))}}
- if(known&&window.Aura)Aura.set(list.filter(c=>c.tier).map(c=>[c.e,c.tier]));detail()};
+ if(window.Aura)Aura.set(list.filter(c=>c.tier).map(c=>[c.e,c.tier]));detail()};
 /* an open project wears its aura and name too, with one soft sound */
 let heard="";const detail=()=>{if(!box||!box.isConnected)return;const q=box.closest("dialog"),c=list.find(c=>c.s===slug(title)),t=c&&c.tier||"",h=q.querySelector("h2");let w=q.querySelector(".qtier");
  if(!t)w&&w.remove();else{if(!w){w=el("span");h.before(w)}w.className="qtier rbest t-"+t;w.replaceChildren(el("b","",TAG[t]))}
