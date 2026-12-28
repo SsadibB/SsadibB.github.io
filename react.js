@@ -16,7 +16,8 @@ const line=[[],[],[],[]],LIMIT=[29,26,21,21];let timer=0;
 const pump=()=>{clearTimeout(timer);const t=Date.now(),was=read("reactSent");let sent=(Array.isArray(was)?was:[]).filter(x=>t-x<10500&&x<=t);const n0=sent.length;
  for(let p=0;p<4;p++)while(line[p].length&&sent.length<LIMIT[p]){sent.push(t);line[p].shift()()}
  if(sent.length!==n0)store("reactSent",sent);if(line.some(l=>l.length))timer=setTimeout(pump,400)};
-const call=(what,key,p)=>new Promise((ok,no)=>{line[p].push(async()=>{try{const r=await fetch(API+what+"/"+NS+"/"+key,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(r.status===404&&what==="get")return ok(0);if(!r.ok)throw Error("counter "+r.status);ok(+(await r.json()).value||0)}catch(e){no(e)}});pump()});
+/* a number that could not be read is asked for again, up to 3 times; a click is never sent twice */
+const call=(what,key,p,left=what==="get"?3:0)=>new Promise((ok,no)=>{line[p].push(async()=>{try{const r=await fetch(API+what+"/"+NS+"/"+key,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(r.status===404&&what==="get")return ok(0);if(!r.ok)throw Error("counter "+r.status);ok(+(await r.json()).value||0)}catch(e){if(left)setTimeout(()=>call(what,key,p,left-1).then(ok,no),(4-left)*2500);else no(e)}});pump()});
 const net=async(id,p)=>{const a=await call("get",id,p);return a?Math.max(0,a-await call("get",id+".off",Math.min(p,2))):0};
 const fresh=(k,ms)=>Date.now()-(when[k]||0)<ms;
 const kinds=async(s,p)=>{const ns=await Promise.all(KINDS.map(k=>net(s+"."+k,p)));if(busy[s])return;KINDS.forEach((k,i)=>num[s+"."+k]=ns[i]);when[s]=Date.now();remember()};
