@@ -42,9 +42,10 @@ let list=[];
 const TIERS=["haki","diamond","golden","silver","silver","silver"],TAG={haki:"Conqueror",diamond:"Diamond",golden:"Golden",silver:"Silver"};
 const cards=()=>{const tot=c=>num[c.s+".all"]||0,known=list.length&&list.every(c=>num[c.s+".all"]!==undefined);
  if(known)[...list].sort((a,b)=>tot(b)-tot(a)).forEach((c,i)=>c.tier=tot(c)?TIERS[i]:undefined);
- for(const c of list){const n=tot(c),ks=KINDS.filter(k=>num[c.s+"."+k]>0),f=c.e.querySelector(".ftext"),p=c.e.querySelector(".pic");let b=c.e.querySelector(".rtotal"),w=c.e.querySelector(".rbest");
-  if(!n){b&&b.remove()}else{if(!b){b=el("span","rtotal");(p||f).append(b)}
-   if(ks.length)b.replaceChildren(...ks.map(k=>{const x=el("span","rk");x.append(icon(k),el("b","",num[c.s+"."+k].toLocaleString("en")));return x}));else b.replaceChildren(el("b","",n+(n>1?" reactions":" reaction")))}
+ for(const c of list){const n=num[c.s+".all"],f=c.e.querySelector(".ftext"),p=c.e.querySelector(".pic");let b=c.e.querySelector(".rtotal"),w=c.e.querySelector(".rbest");
+  /* always all four, a 0 too; the number waits until it is known */
+  if(!b){b=el("span","rtotal");(p||f).append(b)}
+  b.replaceChildren(...KINDS.map(k=>{const v=n===0?0:num[c.s+"."+k],x=el("span","rk"+(v?"":" none"));x.append(icon(k));if(v!==undefined)x.append(el("b","",v.toLocaleString("en")));return x}));
   if(!c.tier){w&&w.remove();continue}
   if(!w){w=el("span","rbest");f?f.prepend(w):p.append(w)}if(w.dataset.t!==c.tier){w.dataset.t=c.tier;w.className="rbest t-"+c.tier;w.replaceChildren(el("b","",TAG[c.tier]))}}
  if(known&&window.Aura)Aura.set(list.filter(c=>c.tier).map(c=>[c.e,c.tier]));detail()};
