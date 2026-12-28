@@ -64,9 +64,9 @@ cocos(){const L=land((x,z,d)=>d>4.1?"#2ec4b6":d>3.3?"#f6dc9a":"#f9e7b5","#e0b96c
 
 for(const id in make){const f=make[id];make[id]=()=>{const g=f(),k=face(1.05),old=g.userData.tick;k.position.set(Math.sin(.5)*5.5,-2,Math.cos(.5)*5.5);k.rotation.y=.5;g.add(k);g.userData.tick=t=>{old(t);k.userData.tick(t,g.userData.ex||0)};return g}}
 const lights=(s,size)=>{const hemi=new T.HemisphereLight("#dff3ff","#d08a6a",2.1);s.add(hemi);const d=new T.DirectionalLight("#fff0d2",3);d.position.set(-18,30,22);d.castShadow=true;d.shadow.mapSize.set(size>20?2048:1024,size>20?2048:1024);Object.assign(d.shadow.camera,{left:-size,right:size,top:size,bottom:-size,near:1,far:100});d.shadow.bias=-.0006;d.shadow.normalBias=.05;s.add(d);return{hemi,d}};
-const gl=(canvas,dpr)=>{const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});r.setPixelRatio(Math.min(devicePixelRatio||1,dpr));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;return r};
+const gl=(canvas,dpr,keep)=>{const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:!!keep,powerPreference:"high-performance"});r.setPixelRatio(Math.min(devicePixelRatio||1,dpr));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;return r};
 
-let R;try{R=gl($("#sky"),1.75)}catch(e){return document.body.classList.add("no3d")}
+let R;try{R=gl($("#sky"),1.75,true)/* keeps its last picture, so it is never empty */}catch(e){return document.body.classList.add("no3d")}
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,300),hero=$("#home"),lamp=lights(scene,34);let night=0;
 const ids=["unity","roblox","godot","cocos"],isle={};ids.forEach((id,i)=>{const g=make[id]();g.userData.ph=i*1.7;isle[id]=g;scene.add(g)});
 const clouds=[...Array(13)].map((_,i)=>{const L=[];for(let k=0;k<6;k++)L.push([(k-2.500)*1.5,(k===0||k===5?-.5:.3)+rnd()*.5,rnd()*2,2.2+rnd()*1.6,(k===0||k===5?1.6:3.2)+rnd()*1.1,2+rnd()*1.5,"#fff",.02]);const c=blocks(L);c.castShadow=c.receiveShadow=false;const g=G(c),f=face(1.15,i%4===3?1:i%5===2?2:0);f.position.set(0,.75,4);g.add(f);const dr=[...Array(7)].map((_,k)=>{const d=blocks([[0,0,0,.16,.6,.16,"#8fe1ff",0]]);d.visible=false;g.add(d);return d});g.userData={f,dr,ex:0,rain:0,y:[-13,-4,6,13][i%4]+rnd()*4-2,sp:.5+rnd()*.7,k:.8+rnd()*.4};g.position.set(-46+i*7.6,0,-18-rnd()*16);scene.add(g);return g});
@@ -101,7 +101,7 @@ function frame(ms){const t=ms/1000;window.hotWorld=pick||hot;sx+=(mx-sx)*.05;sy+
  cam.lookAt(v);R.render(scene,cam);
  for(const id of ids){const h=home[id],b=btn[id];v.set(h[0],h[1]-(wide?4.6:3.4)*h[3],h[2]+4*h[3]).project(cam);b.style.transform=`translate(-50%,0) translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px)`;b.style.opacity=fly||pick?0:1;b.style.visibility=pick?"hidden":""}}
 size();document.body.classList.add("has3d");
-let heroOn=true;new IntersectionObserver(e=>heroOn=e[0].isIntersecting).observe(hero);
+let heroOn=true;new IntersectionObserver(e=>heroOn=e[e.length-1].isIntersecting).observe(hero)/* the newest entry: a fast scroll can deliver several */;
 new ResizeObserver(()=>{size();if(calm)frame(4000)}).observe(hero);
 hero.addEventListener("pointermove",e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1});
 /* clicking an island itself also flies in */

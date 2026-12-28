@@ -31,6 +31,6 @@ function draw(){x.setTransform(S,0,0,S,0,0);x.imageSmoothingEnabled=false;x.fill
 const play=()=>{reset();man=true;cv.classList.add('on');btn.textContent="Restart";cv.focus({preventScroll:true});cv.scrollIntoView({block:"center",behavior:calm?"auto":"smooth"})};btn.onclick=play;
 cv.addEventListener("pointerdown",()=>man||over||play());cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect();target=(e.clientX-b.left)/b.width*W;key=0});
 cv.addEventListener("keydown",e=>{const k={ArrowLeft:-1,a:-1,ArrowRight:1,d:1}[e.key];if(k){key=k;target=null;e.preventDefault()}if(e.key==="Enter"&&!man)play()});cv.addEventListener("keyup",()=>key=0);
-reset();let on=false,last=0;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);draw();
+reset();let on=false,last=0;new IntersectionObserver(e=>on=e[e.length-1].isIntersecting).observe(cv);draw();
 (function loop(ms=0){requestAnimationFrame(loop);if(!on||ms-last<15||(calm&&!man&&!over))return;last=ms;step();draw()})();
 })();

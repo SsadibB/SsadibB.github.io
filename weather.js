@@ -46,7 +46,7 @@ const set=(i,user)=>{i=(i+T.length)%T.length;if(i===at)return;at=i;const[id,name
  btn.textContent=name;btn.setAttribute("aria-label","Weather: "+name+". Change the weather");document.querySelectorAll("#news .wxn").forEach(e=>e.textContent="Weather: "+news);plan();if(calm)requestAnimationFrame(tick);if(user){FX.sfx("fly");window.guideWeather&&guideWeather(id)}};
 /* the weather keeps changing by itself */
 const plan=()=>{clearTimeout(timer);if(!calm)timer=setTimeout(()=>{if(vis&&!document.hidden&&!document.body.classList.contains("picked"))set(at+1);else plan()},22000)};
-btn.onclick=()=>set(at+1,true);fit();new ResizeObserver(()=>{fit();fill()}).observe(hero);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+btn.onclick=()=>set(at+1,true);fit();new ResizeObserver(()=>{fit();fill()}).observe(hero);new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting).observe(hero);
 let odd=0;const loop=ms=>{requestAnimationFrame(loop);if(vis&&!document.hidden&&++odd&1)tick(ms)};if(!calm)requestAnimationFrame(loop);
 window.Weather={set:(id,u)=>set(T.findIndex(t=>t[0]===id),u),get id(){return T[at][0]},ids:T.map(t=>t[0])};
 set(0)};
