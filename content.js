@@ -335,7 +335,54 @@ window.PORTFOLIO = {
     },
     {
       "title": "Hazari",
-      "engine": "unity"
+      "engine": "unity",
+      "cover": "media/my8rhvfhc7jb.jpg",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my8ri4woimrb.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri52kkttc.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri5d603zg.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri5flh6yp.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri5wt4rl0.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri61rf5vp.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri63ocx7m.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri6bvys7g.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri6e8bvfl.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri6g6fwks.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8ri6nnxfgg.jpg"
+        }
+      ]
     },
     {
       "title": "AR-Strike",
@@ -499,11 +546,62 @@ window.PORTFOLIO = {
       "video": "https://drive.google.com/file/d/1XTh87Bw5xvPDSQMEu9BCYHDgc1y-tdA3/view?usp=sharing"
     },
     {
-      "title": "29 Card Game",
+      "title": "CallBride&29",
       "engine": "unity",
       "tag": "Cards",
       "description": "",
-      "art": "cards"
+      "art": "cards",
+      "cover": "media/my8rj2cpnzl0.jpg",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my8rj9nvaujr.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rj9qpczdw.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rj9ue0w3c.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rj9w2c0ba.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rj9y3y4ee.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rja0wuuvo.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rja447cac.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rja7kfqp4.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rja982uuc.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rjab2euvr.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rjact9q5j.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my8rjaezy4gq.jpg"
+        }
+      ]
     },
     {
       "title": "Disappearing Platform",
