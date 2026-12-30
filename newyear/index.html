@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a1634">
+  <title>A little world for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world" role="img" aria-label="A sunlit jungle path with rabbits, butterflies and sunflowers"></canvas>
+
+  <div id="welcome" class="veil">
+    <div class="panel">
+      <p class="script">There is a little world waiting for you</p>
+      <button id="enter" class="btn">Enter</button>
+    </div>
+  </div>
+
+  <form id="gate" class="veil" hidden>
+    <div class="panel">
+      <label class="script" for="secret">Speak our secret phrase</label>
+      <input id="secret" type="password" autocomplete="off" required>
+      <button class="btn">Enter</button>
+      <p id="wrong" role="alert"></p>
+    </div>
+  </form>
+
+  <header id="hud" hidden>
+    <p class="script name"></p>
+    <p id="countdown"></p>
+  </header>
+
+  <div id="greeting" hidden></div>
+
+  <div id="speech" hidden>
+    <p id="message"></p>
+    <button id="openGift" class="btn">Open the gift</button>
+  </div>
+
+  <div id="dock" hidden>
+    <p id="hint" aria-live="polite" hidden></p>
+    <a id="download" hidden>Tap here if the download did not start</a>
+    <div class="row">
+      <button id="letterButton" class="btn" hidden>Open the letter</button>
+      <button id="albumButton" class="btn quiet" hidden>Open the album</button>
+      <button id="replay" class="btn quiet" hidden>Fireworks again</button>
+    </div>
+  </div>
+
+  <button id="sound" hidden>♪ on</button>
+
+  <dialog id="album">
+    <div id="page"></div>
+    <nav>
+      <button id="prev" class="btn quiet" aria-label="Previous page">‹</button>
+      <span id="count"></span>
+      <button id="next" class="btn quiet" aria-label="Next page">›</button>
+    </nav>
+    <button id="closeAlbum" class="btn">Close the album</button>
+  </dialog>
+
+  <dialog id="letter">
+    <article id="paper" tabindex="-1" autofocus></article>
+    <button id="closeLetter" class="btn">Close the letter</button>
+  </dialog>
+
+  <dialog id="permission">
+    <h3>A gift is ready</h3>
+    <p>May I download it to your phone? It is an app file (APK). Your phone will ask again before installing it.</p>
+    <button id="allow" class="btn">Yes, download</button>
+    <button id="later" class="btn quiet">Not now</button>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="world.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
