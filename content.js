@@ -517,7 +517,7 @@ window.PORTFOLIO = {
       "tag": "Augmented reality",
       "description": "Interactive AR project.",
       "art": "dragon",
-      "video": "https://drive.google.com/file/d/18yzERriz-IxjbbRh56bUV0Eyms-b5aur/view?usp=sharing",
+      "video": "",
       "media": [
         {
           "type": "image",
@@ -544,7 +544,14 @@ window.PORTFOLIO = {
           "src": "media/my4ruoel3zpj.jpg"
         }
       ],
-      "cover": "media/my4ruxm6za2t.jpg"
+      "cover": "media/my4ruxm6za2t.jpg",
+      "apkUrl": "https://drive.google.com/file/d/1xx2608K1dkj0bPQNfuxy9Xaubt9AwAHM/view?usp=sharing",
+      "links": [
+        {
+          "label": "Target Images",
+          "url": "https://drive.google.com/drive/folders/1L7Ha9Xig7gaxgbiGYD5fX6BoMmfAkf3S?usp=sharing"
+        }
+      ]
     },
     {
       "title": "ToriFarm",
