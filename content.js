@@ -465,7 +465,9 @@ window.PORTFOLIO = {
           "type": "image",
           "src": "media/my8ri6nnxfgg.jpg"
         }
-      ]
+      ],
+      "apkUrl": "https://drive.google.com/file/d/1or2d10BV3UMacwjKc0P8PgY1OldGzHSp/view?usp=sharing",
+      "github": "https://github.com/SsadibB/Hazari.git"
     },
     {
       "title": "AR-Strike",
