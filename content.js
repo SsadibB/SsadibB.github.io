@@ -254,8 +254,49 @@ window.PORTFOLIO = {
       "engine": "unity"
     },
     {
-      "title": "No Way",
-      "engine": "unity"
+      "title": "Tricky Pictures",
+      "engine": "unity",
+      "cover": "media/myc10xntpq7m.jpg",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/myc111wvb58r.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc111xi2wzf.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc111y68g51.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc111ytz47r.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc111zgpyl2.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc11204hyzi.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc1120szu2f.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc1121huxjp.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/myc11da6b5i0.jpg"
+        }
+      ],
+      "apkUrl": "https://drive.google.com/file/d/1vJDgW2lvstswO7V52cAgszILRJT6h7vq/view?usp=sharing",
+      "github": "https://github.com/SsadibB/NoWay.git"
     },
     {
       "title": "Ludo",
