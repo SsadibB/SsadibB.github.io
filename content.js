@@ -246,7 +246,7 @@ window.PORTFOLIO = {
           "src": "media/my98ov91echv.jpg"
         }
       ],
-      "apkUrl": "https://drive.google.com/file/d/1jM7xyC8ZcvIUIx9lYUJM6tkNs41NfCqK/view?usp=sharing",
+      "apkUrl": "https://drive.google.com/file/d/1FND--XsXuopgXFCoe55_USFS7Vfn2kQm/view?usp=sharing",
       "github": "https://github.com/SsadibB/POKKER.git"
     },
     {
