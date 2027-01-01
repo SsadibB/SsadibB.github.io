@@ -4,10 +4,10 @@ window.PORTFOLIO = {
     "role": "Game Developer",
     "status": "Available for new projects",
     "bio": "I create 2D and 3D games, multiplayer systems, Roblox experiences and augmented reality projects.",
-    "email": "sadibia2015@gmail.com",
+    "email": "sadibisla2015@gmail.com",
     "phone": "01850666676",
     "showPhone": true,
-    "bands": "Linkin Park, Warfaze, Artcell, Shironamhin, Popeye Bangladesh",
+    "bands": "Linkin Park, Warfaze, Artcell, Shironamhin, Popeye, System of a down Bangladesh",
     "news": "",
     "location": "Matual, Jatrabari, Dhaka",
     "linkedin": "https://www.linkedin.com/in/md-samirul-islam-045a6257",
@@ -95,6 +95,49 @@ window.PORTFOLIO = {
         }
       ],
       "video": "https://drive.google.com/file/d/17yNKHg3t-UCt7nizLcJEuXshv-9849gE/view?usp=sharing"
+    },
+    {
+      "title": "FPS Game",
+      "engine": "unity",
+      "tag": "Shooter",
+      "description": "First-person shooter project.",
+      "art": "fps",
+      "github": "https://github.com/SsadibB/FPS_Game.git",
+      "links": [
+        {
+          "label": "Video Link",
+          "url": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "media/my4sppje8ac6.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppszvs0j.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppt7xukr.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4spptkp13u.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppu0b3ey.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/my4sppuipzsq.jpg"
+        }
+      ],
+      "featured": false,
+      "cover": "media/my4spkikdok9.jpg",
+      "video": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
     },
     {
       "title": "Downbrand",
@@ -629,49 +672,6 @@ window.PORTFOLIO = {
       ],
       "github": "https://github.com/SsadibB/MiniGames.git",
       "video": "https://drive.google.com/file/d/1XTh87Bw5xvPDSQMEu9BCYHDgc1y-tdA3/view?usp=sharing"
-    },
-    {
-      "title": "FPS Game",
-      "engine": "unity",
-      "tag": "Shooter",
-      "description": "First-person shooter project.",
-      "art": "fps",
-      "github": "https://github.com/SsadibB/FPS_Game.git",
-      "links": [
-        {
-          "label": "Video Link",
-          "url": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
-        }
-      ],
-      "media": [
-        {
-          "type": "image",
-          "src": "media/my4sppje8ac6.jpg"
-        },
-        {
-          "type": "image",
-          "src": "media/my4sppszvs0j.jpg"
-        },
-        {
-          "type": "image",
-          "src": "media/my4sppt7xukr.jpg"
-        },
-        {
-          "type": "image",
-          "src": "media/my4spptkp13u.jpg"
-        },
-        {
-          "type": "image",
-          "src": "media/my4sppu0b3ey.jpg"
-        },
-        {
-          "type": "image",
-          "src": "media/my4sppuipzsq.jpg"
-        }
-      ],
-      "featured": false,
-      "cover": "media/my4spkikdok9.jpg",
-      "video": "https://drive.google.com/file/d/1f35Zau7EpUR5SNavwlq8WpPW7_5Gx-us/view?usp=sharing"
     },
     {
       "title": "CallBride&29",
