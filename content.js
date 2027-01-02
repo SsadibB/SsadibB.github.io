@@ -18,6 +18,42 @@ window.PORTFOLIO = {
   },
   "projects": [
     {
+      "title": "FlyingBad",
+      "engine": "cocos",
+      "apkUrl": "https://drive.google.com/file/d/1Q7m9u6CTHZ227sJj-rclt3f7ajRpxcZP/view?usp=sharing",
+      "cover": "media/mye73q7sdmnb.jpg",
+      "media": [
+        {
+          "type": "image",
+          "src": "media/mye73xz0dzl9.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/mye73xzregyk.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/mye73y0iwpfi.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/mye73y1p3l7n.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/mye73y2gegcw.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/mye73y37rkh6.jpg"
+        },
+        {
+          "type": "image",
+          "src": "media/mye73y40zuyb.jpg"
+        }
+      ]
+    },
+    {
       "title": "Sudoverse",
       "engine": "unity",
       "tag": "Puzzle, multiplayer",
